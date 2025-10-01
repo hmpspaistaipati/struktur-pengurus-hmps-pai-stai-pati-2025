@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bagan Struktur Organisasi Lengkap</title>
+    
+    <style>
+        /* Gaya CSS */
+        
+        /* 1. Reset dan Gaya Dasar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-color: #f7f9fb;
+        }
+
+        h1 {
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        /* 2. Gaya Struktur Pohon (Garis Koneksi) */
+        .organization-chart ul {
+            padding-left: 0;
+            list-style: none;
+            text-align: center;
+            position: relative;
+        }
+
+        .organization-chart li {
+            display: inline-block;
+            text-align: center;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        /* 3. Gaya Kotak Jabatan (Node) */
+        .node {
+            padding: 15px 20px; /* Padding lebih besar */
+            border-radius: 8px;
+            font-weight: bold;
+            min-width: 220px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px; 
+            transition: all 0.3s ease;
+        }
+
+        .node:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Style untuk Jabatan */
+        .jabatan {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        /* Style untuk Nama Anggota */
+        .anggota {
+            font-size: 0.9em;
+            font-weight: normal;
+            opacity: 0.9;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.4); /* Garis pemisah */
+        }
+        
+        /* Styling Khusus BPH (Level 1) */
+        .bph {
+            background-color: #3f51b5; /* Biru Tua */
+            color: white;
+            border: 2px solid #303f9f;
+        }
+        
+        .bph .anggota {
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+
+        /* Styling Khusus Departemen (Level 2) */
+        .dept {
+            background-color: #e0f7fa; /* Biru Muda Pucat */
+            color: #006064;
+            border: 1px solid #b2ebf2;
+        }
+        
+        .dept .anggota {
+            border-top: 1px solid rgba(0, 96, 100, 0.1); /* Garis lebih terang */
+        }
+
+
+        /* 4. Pengaturan Tampilan Departemen Horizontal (Flexbox) */
+        .departments {
+            display: flex;
+            justify-content: center;
+            margin-top: 0;
+            padding-top: 50px; 
+        }
+
+        .departments > li {
+            flex-grow: 1;
+            flex-basis: 25%; 
+            max-width: 250px;
+            margin: 0 15px;
+            padding: 0;
+        }
+
+
+        /* 5. Pembuatan Garis Koneksi (Menggunakan Pseudo-elements) - Tetap Sama */
+
+        /* Garis Vertikal dari BPH ke Garis Horizontal Departemen */
+        .root > li:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 40px; 
+            background: #ccc;
+            transform: translateX(-50%);
+        }
+
+        /* Garis Horizontal yang Menghubungkan Semua Departemen */
+        .departments:before {
+            content: '';
+            position: absolute;
+            top: 50px; 
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ccc;
+            z-index: -1; 
+        }
+
+        /* Garis Vertikal dari Garis Horizontal ke Setiap Departemen */
+        .departments > li:after {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            width: 2px;
+            height: 30px; 
+            background: #ccc;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>SUSUNAN PENGURUS HMPS PAI STAI PATI PERIODE 2025</h1>
+    <div class="organization-chart">
+        <ul class="root">
+            <li>
+                <div class="node bph">
+                    <div class="jabatan">Badan Pengurus Harian (BPH)</div>
+                    <div class="anggota">
+                        Ketua Umum  :   Febriyanto Indra Kurniawan<br>
+                        Sekretaris 1:   Nadila Ayu Wardani<br>
+                        Sekretaris 2:   Fathimatuz Zahro’<br>
+                        Bendahara 1:    Lutfiani Zahra Safilla<br>
+                        Bendahara 2:    Erika Maulani Putri<br>
+                    </div>
+                </div>
+                
+                <ul class="departments">
+                    <li>
+                        <div class="node dept">
+                            <div class="jabatan">Departemen Pendidikan</div>
+                            <div class="anggota">
+                                Koordinator:    Muhammad Haizun Ni’am<br>
+                                Anggota:- Anandita Itiqomah<br>
+                                        - Siti Nur Fasanah<br>
+                                        - Cindi Afriyanti<br>
+                                        - Tiara Ramadhani<br>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="node dept">
+                            <div class="jabatan">Departemen Informasi dan Komunikasi</div>
+                            <div class="anggota">
+                                Koordinator:    Ilham Pratama<br>
+                                Anggota:- Muhammad Amirul Mu’minin<br>
+                                        - Nur Kholiq Rizqi<br>
+                                        - Nela Rofa’atul Kasanah<br>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="node dept">
+                            <div class="jabatan">Departemen Keagamaan dan Sosial</div>
+                            <div class="anggota">
+                                Koordinator:    Laili Nailur Rohmah<br>
+                                Anggota:- Luthfiyatin Nur Inayah<br>
+                                        - Dwi Nur Laili Maftuhatus Shofa<br>
+                                        - M. Aufa Anwaril Akbar<br>
+                                        - Syamsul Huda Romadhoni<br>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="node dept">
+                            <div class="jabatan">Departemen Kewirausahaan</div>
+                            <div class="anggota">
+                                Koordinator:    Naila Lailatul Maghfuroh<br>
+                                Anggota:- Ananda Putri Vinata
+                                        - Farid Uzhma Al-Imami
+                                        - Dhieta Ratu Nirmala
+                                        - Durrotun Najwa
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>
