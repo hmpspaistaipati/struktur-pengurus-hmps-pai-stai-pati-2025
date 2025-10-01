@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bagan Struktur Organisasi Lengkap</title>
+    <title>Bagan Struktur Organisasi Responsif</title>
     
     <style>
-        /* Gaya CSS */
-        
-        /* 1. Reset dan Gaya Dasar */
+        /* 1. Gaya Dasar (Sama) */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             text-align: center;
@@ -21,7 +19,7 @@
             margin-bottom: 30px;
         }
 
-        /* 2. Gaya Struktur Pohon (Garis Koneksi) */
+        /* 2. Gaya Struktur Pohon & Node (Sama) */
         .organization-chart ul {
             padding-left: 0;
             list-style: none;
@@ -35,13 +33,13 @@
             position: relative;
             padding: 0 10px;
         }
-
-        /* 3. Gaya Kotak Jabatan (Node) */
+        
+        /* Node Styling */
         .node {
-            padding: 15px 20px; /* Padding lebih besar */
+            padding: 15px 10px; /* Padding sedikit dikurangi agar muat di layar kecil */
             border-radius: 8px;
             font-weight: bold;
-            min-width: 220px;
+            min-width: 200px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             margin-bottom: 40px; 
             transition: all 0.3s ease;
@@ -52,48 +50,32 @@
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
         }
 
-        /* Style untuk Jabatan */
         .jabatan {
             font-size: 1.1em;
             margin-bottom: 5px;
             line-height: 1.2;
         }
 
-        /* Style untuk Nama Anggota */
         .anggota {
             font-size: 0.9em;
             font-weight: normal;
             opacity: 0.9;
             margin-top: 5px;
             padding-top: 5px;
-            border-top: 1px solid rgba(255, 255, 255, 0.4); /* Garis pemisah */
         }
         
-        /* Styling Khusus BPH (Level 1) */
         .bph {
-            background-color: #3f51b5; /* Biru Tua */
-            color: white;
-            border: 2px solid #303f9f;
+            background-color: #3f51b5; color: white; border: 2px solid #303f9f;
         }
-        
-        .bph .anggota {
-            border-top: 1px solid rgba(255, 255, 255, 0.4);
-        }
+        .bph .anggota { border-top: 1px solid rgba(255, 255, 255, 0.4); }
 
-
-        /* Styling Khusus Departemen (Level 2) */
         .dept {
-            background-color: #e0f7fa; /* Biru Muda Pucat */
-            color: #006064;
-            border: 1px solid #b2ebf2;
+            background-color: #e0f7fa; color: #006064; border: 1px solid #b2ebf2;
         }
-        
-        .dept .anggota {
-            border-top: 1px solid rgba(0, 96, 100, 0.1); /* Garis lebih terang */
-        }
+        .dept .anggota { border-top: 1px solid rgba(0, 96, 100, 0.1); }
 
 
-        /* 4. Pengaturan Tampilan Departemen Horizontal (Flexbox) */
+        /* 3. Pengaturan Tampilan DEPARTEMEN (Untuk LAYAR BESAR) */
         .departments {
             display: flex;
             justify-content: center;
@@ -105,26 +87,25 @@
             flex-grow: 1;
             flex-basis: 25%; 
             max-width: 250px;
-            margin: 0 15px;
+            margin: 0 15px; 
             padding: 0;
         }
 
+        /* 4. Garis Koneksi (Untuk LAYAR BESAR) */
 
-        /* 5. Pembuatan Garis Koneksi (Menggunakan Pseudo-elements) - Tetap Sama */
-
-        /* Garis Vertikal dari BPH ke Garis Horizontal Departemen */
+        /* Garis Vertikal dari BPH */
         .root > li:before {
             content: '';
             position: absolute;
             top: 0;
             left: 50%;
             width: 2px;
-            height: 40px; 
+            height: 40px;
             background: #ccc;
             transform: translateX(-50%);
         }
 
-        /* Garis Horizontal yang Menghubungkan Semua Departemen */
+        /* Garis Horizontal Departemen */
         .departments:before {
             content: '';
             position: absolute;
@@ -136,7 +117,7 @@
             z-index: -1; 
         }
 
-        /* Garis Vertikal dari Garis Horizontal ke Setiap Departemen */
+        /* Garis Vertikal ke Setiap Departemen */
         .departments > li:after {
             content: '';
             position: absolute;
@@ -146,6 +127,70 @@
             height: 30px; 
             background: #ccc;
             transform: translateX(-50%);
+        }
+
+
+        /* ================================================= */
+        /* 5. MEDIA QUERY: Pengaturan Khusus untuk PONSEL (Layar Lebar Maksimum 768px) */
+        /* ================================================= */
+
+        @media screen and (max-width: 768px) {
+            
+            /* Mengubah tata letak departemen menjadi Vertikal */
+            .departments {
+                display: block; /* Nonaktifkan Flexbox horizontal */
+                padding-top: 0; /* Hapus padding yang awalnya untuk garis horizontal */
+                border-left: 2px solid #ccc; /* Garis vertikal utama di kiri */
+                margin-left: 50%; /* Pindahkan ke tengah */
+                transform: translateX(-50%);
+                padding-left: 20px; /* Jarak untuk garis vertikal */
+                margin-bottom: 20px;
+            }
+
+            .departments > li {
+                display: block; /* Membuat setiap departemen berdiri sendiri */
+                max-width: 100%; /* Memastikan lebar penuh */
+                text-align: left; /* Teks rata kiri */
+                padding: 10px 0;
+                margin: 0;
+            }
+            
+            /* Garis Horizontal BPH ke Departemen */
+            .root > li:before {
+                height: 0; /* Nonaktifkan garis vertikal utama */
+            }
+
+            /* Garis Horizontal Departemen (dihilangkan/diubah) */
+            .departments:before {
+                display: none; /* Hilangkan garis horizontal di tengah */
+            }
+
+            /* Garis Vertikal ke Setiap Departemen (diubah menjadi garis horizontal kecil) */
+            .departments > li:after {
+                content: '';
+                position: absolute;
+                top: 50%; /* Ke tengah vertikal */
+                left: -20px; /* Geser ke luar kotak departemen */
+                width: 20px; /* Garis horizontal kecil */
+                height: 2px;
+                background: #ccc;
+                transform: translateY(-50%);
+            }
+        
+            /* Kotak Jabatan menjadi lebih ramping */
+            .node {
+                min-width: auto;
+                width: 90%;
+                margin-left: 10%;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .bph {
+                margin-bottom: 30px;
+                margin-left: auto;
+                margin-right: auto;
+            }
         }
     </style>
 </head>
@@ -161,8 +206,8 @@
                         Ketua Umum  :   Febriyanto Indra Kurniawan<br>
                         Sekretaris 1:   Nadila Ayu Wardani<br>
                         Sekretaris 2:   Fathimatuz Zahro’<br>
-                        Bendahara 1:    Lutfiani Zahra Safilla<br>
-                        Bendahara 2:    Erika Maulani Putri<br>
+                        Bendahara 1 :   Lutfiani Zahra Safilla<br>
+                        Bendahara 2 :   Erika Maulani Putri<br>
                     </div>
                 </div>
                 
@@ -172,7 +217,7 @@
                             <div class="jabatan">Departemen Pendidikan</div>
                             <div class="anggota">
                                 Koordinator:    Muhammad Haizun Ni’am<br>
-                                Anggota:- Anandita Itiqomah<br>
+                                Anggota:- Anandita Istiqomah<br>
                                         - Siti Nur Fasanah<br>
                                         - Cindi Afriyanti<br>
                                         - Tiara Ramadhani<br>
@@ -207,10 +252,10 @@
                             <div class="jabatan">Departemen Kewirausahaan</div>
                             <div class="anggota">
                                 Koordinator:    Naila Lailatul Maghfuroh<br>
-                                Anggota:- Ananda Putri Vinata
-                                        - Farid Uzhma Al-Imami
-                                        - Dhieta Ratu Nirmala
-                                        - Durrotun Najwa
+                                Anggota:- Ananda Putri Vinata<br>
+                                        - Farid Uzhma Al-Imami<br>
+                                        - Dhieta Ratu Nirmala<br>
+                                        - Durrotun Najwa<br>
                             </div>
                         </div>
                     </li>
